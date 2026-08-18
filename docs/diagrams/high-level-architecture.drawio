@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-08-11T12:00:00.000Z" agent="5.0" version="24.7.8">
+  <diagram id="architecture" name="High Level Architecture">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="frontend" value="Frontend (React + Redux + Router)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="340" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="backend" value="Backend API (Express Routes, Controllers, Middleware)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="420" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="MongoDB (User, Product, Cart, Order)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde68a;strokeColor=#a16207;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="90" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="stripe" value="Stripe Payment Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#be185d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="240" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="HTTP/JSON (Axios)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#374151;" edge="1" parent="1" source="frontend" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Mongoose CRUD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#374151;" edge="1" parent="1" source="backend" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Payment Intents" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;strokeColor=#374151;" edge="1" parent="1" source="backend" target="stripe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
