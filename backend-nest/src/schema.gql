@@ -1,0 +1,141 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddressInput {
+  city: String
+  country: String
+  state: String
+  street: String
+  zipCode: String
+}
+
+type AddressType {
+  city: String
+  country: String
+  state: String
+  street: String
+  zipCode: String
+}
+
+type AuthResponse {
+  token: String!
+  user: UserType!
+}
+
+type CartItemType {
+  _id: ID!
+  product: ProductType!
+  quantity: Int!
+}
+
+type CartType {
+  items: [CartItemType!]!
+  total: Float!
+}
+
+input CreateOrderInput {
+  paymentIntentId: String
+  shippingAddress: AddressInput!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input FilterProductsInput {
+  category: String
+  maxPrice: Float
+  minPrice: Float
+  search: String
+  sort: String
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  addToCart(productId: ID!, quantity: Int! = 1): CartType!
+  clearCart: CartType!
+  createOrder(input: CreateOrderInput!): OrderType!
+  createPaymentIntent: PaymentIntentResponse!
+  createProduct(input: ProductInput!): ProductType!
+  deleteProduct(id: ID!): Boolean!
+  login(input: LoginInput!): AuthResponse!
+  register(input: RegisterInput!): AuthResponse!
+  removeFromCart(itemId: ID!): CartType!
+  updateCartItem(itemId: ID!, quantity: Int!): CartType!
+  updateOrderStatus(id: ID!, orderStatus: String!): OrderType
+  updateProduct(id: ID!, input: ProductInput!): ProductType
+}
+
+type OrderItemType {
+  _id: ID!
+  image: String
+  price: Float!
+  quantity: Int!
+  title: String!
+}
+
+type OrderType {
+  _id: ID!
+  createdAt: DateTime!
+  items: [OrderItemType!]!
+  orderStatus: String!
+  paymentIntentId: String
+  paymentStatus: String!
+  shippingAddress: AddressType!
+  totalAmount: Float!
+  user: UserType
+}
+
+type PaymentIntentResponse {
+  amount: Float!
+  clientSecret: String!
+}
+
+input ProductInput {
+  category: String!
+  description: String!
+  image: String!
+  price: Float!
+  stock: Int
+  title: String!
+}
+
+type ProductType {
+  _id: ID!
+  category: String!
+  description: String!
+  image: String!
+  price: Float!
+  stock: Int!
+  title: String!
+}
+
+type Query {
+  allOrders: [OrderType!]!
+  cart: CartType!
+  categories: [String!]!
+  me: UserType!
+  myOrders: [OrderType!]!
+  product(id: ID!): ProductType
+  products(filter: FilterProductsInput): [ProductType!]!
+}
+
+input RegisterInput {
+  email: String!
+  name: String!
+  password: String!
+}
+
+type UserType {
+  _id: ID!
+  email: String!
+  name: String!
+  phone: String
+  role: String!
+}
